@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>sap2fou - Boutique Sport</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>sap2fou</h1>
+    <nav>
+      <a href="#" onclick="showSection('home')">Accueil</a>
+      <a href="#" onclick="showSection('catalogue')">Catalogue</a>
+      <a href="#" onclick="showSection('panier')">Panier</a>
+      <a href="#" onclick="showSection('messages')">Messages</a>
+      <a href="#" onclick="showSection('admin')">Admin</a>
+    </nav>
+  </header>
+
+  <!-- Accueil -->
+  <section id="home" class="page">
+    <h2>Bienvenue sur sap2fou</h2>
+    <p>Choisissez votre rôle :</p>
+    <button onclick="showSection('client-login')">Je suis Client</button>
+    <button onclick="showSection('admin-login')">Je suis Administrateur</button>
+  </section>
+
+  <!-- Connexion client -->
+  <section id="client-login" class="page hidden">
+    <h2>Connexion Client</h2>
+    <form>
+      <input type="email" placeholder="Adresse mail" required>
+      <input type="password" placeholder="Mot de passe" required>
+      <button type="submit">Connexion</button>
+    </form>
+  </section>
+
+  <!-- Catalogue -->
+  <section id="catalogue" class="page hidden">
+    <h2>Catalogue</h2>
+    <div class="produits">
+      <div class="produit">
+        <img src="https://via.placeholder.com/150" alt="Survêtement Nike">
+        <h3>Survêtement Nike</h3>
+        <p>89,99 €</p>
+        <button onclick="ajouterPanier('Survêtement Nike', 89.99)">Ajouter au panier</button>
+      </div>
+      <div class="produit">
+        <img src="https://via.placeholder.com/150" alt="Baskets Asics">
+        <h3>Baskets Asics</h3>
+        <p>120,00 €</p>
+        <button onclick="ajouterPanier('Baskets Asics', 120)">Ajouter au panier</button>
+      </div>
+      <div class="produit">
+        <img src="https://via.placeholder.com/150" alt="Casquette Under Armour">
+        <h3>Casquette Under Armour</h3>
+        <p>29,99 €</p>
+        <button onclick="ajouterPanier('Casquette Under Armour', 29.99)">Ajouter au panier</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Panier -->
+  <section id="panier" class="page hidden">
+    <h2>Mon Panier</h2>
+    <ul id="panier-list"></ul>
+    <p id="total">Total : 0 €</p>
+  </section>
+
+  <!-- Messages -->
+  <section id="messages" class="page hidden">
+    <h2>Messages</h2>
+    <textarea placeholder="Écrivez un message..."></textarea>
+    <button>Envoyer</button>
+  </section>
+
+  <!-- Admin login -->
+  <section id="admin-login" class="page hidden">
+    <h2>Connexion Admin</h2>
+    <input type="password" id="admin-key" placeholder="Clé d'accès">
+    <button onclick="adminLogin()">Connexion</button>
+    <p id="admin-msg"></p>
+  </section>
+
+  <!-- Admin panel -->
+  <section id="admin" class="page hidden">
+    <h2>Administration</h2>
+    <p>Ajouter ou modifier des articles</p>
+    <button onclick="alert('Ajouter un article - Fonction en cours')">+ Ajouter Article</button>
+    <button onclick="alert('Gestion prix - Fonction en cours')">⚙ Modifier Prix</button>
+    <button onclick="alert('Bannir client - Fonction en cours')">🚫 Bannir Client</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
